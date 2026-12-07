@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag such as v2.0.0 to build every package and create a DRAFT release with them
+# and a SHA256SUMS file. Nothing is public until the draft is published by hand on GitHub.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: ./.github/workflows/package.yml
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: artifacts
+
+      - name: Zip packages and compute checksums
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir dist
+          for dir in artifacts/*/; do
+            name="$(basename "$dir")"
+            (cd "$dir" && chmod +x hashing 2>/dev/null; zip -qr "../../dist/${name}-${version}.zip" .)
+          done
+          # Hashes of the executables themselves, as the website lists them, and of the zips.
+          (cd artifacts && sha256sum */Hashing.exe */hashing */hashing.exe 2>/dev/null) > dist/SHA256SUMS-executables.txt
+          (cd dist && sha256sum *.zip) > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt dist/SHA256SUMS-executables.txt
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft \
+            --title "Hashing ${GITHUB_REF_NAME#v}" \
+            --notes "See the checksums in SHA256SUMS.txt. Verify a download with: hashing -c SHA256SUMS.txt"

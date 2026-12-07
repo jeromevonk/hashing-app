@@ -47,6 +47,16 @@ public partial class MainForm : Form
         ApplyLook();
         FillAlgorithmLists();
         EnableDragAndDrop();
+
+        // Paste as plain text, so formatting copied from web pages or documents does not come along (as in 1.5).
+        manualInputBox.KeyDown += (_, e) =>
+        {
+            if (e.Control && e.KeyCode == Keys.V)
+            {
+                manualInputBox.Paste(DataFormats.GetFormat(DataFormats.UnicodeText));
+                e.Handled = true;
+            }
+        };
         Text = $"#ashing {Ui.Version}";
 
         OpenArguments(args);

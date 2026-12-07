@@ -1,0 +1,85 @@
+name: Package
+
+# Reusable workflow: publishes the GUI and the command-line tool for every platform
+# and uploads each as an artifact. Used by ci.yml and release.yml.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  cli:
+    name: CLI ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Native AOT compiles on the target operating system, so each platform has its own runner.
+          - { rid: win-x64, os: windows-latest }
+          - { rid: linux-x64, os: ubuntu-latest }
+          - { rid: linux-arm64, os: ubuntu-24.04-arm }
+          - { rid: osx-arm64, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        shell: bash
+        run: |
+          dotnet publish src/Hashing.Cli -c Release -r ${{ matrix.rid }} -o out
+          rm -f out/*.pdb out/*.dbg
+          cp LICENSE out/
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          exe=out/hashing; [ -f out/hashing.exe ] && exe=out/hashing.exe
+          "$exe" --version
+          printf abc > abc.txt
+          "$exe" abc.txt --verify ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hashing-cli-${{ matrix.rid }}
+          path: out/
+          if-no-files-found: error
+
+  gui:
+    name: GUI win-x64 (${{ matrix.flavor }})
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          # Small download; needs the .NET 10 Desktop Runtime installed.
+          - { flavor: framework-dependent, self-contained: false }
+          # Larger download; runs on any Windows 10/11 x64 without installing anything.
+          - { flavor: self-contained, self-contained: true }
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        shell: bash
+        run: |
+          dotnet publish src/Hashing.Gui -c Release -r win-x64 --self-contained ${{ matrix.self-contained }} -o out
+          rm -f out/*.pdb
+          cp LICENSE out/
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hashing-gui-win-x64-${{ matrix.flavor }}
+          path: out/
+          if-no-files-found: error
