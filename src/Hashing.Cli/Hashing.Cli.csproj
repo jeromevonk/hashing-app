@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Hashing.Cli</RootNamespace>
+    <!-- The command is "hashing" on every system. -->
+    <AssemblyName>hashing</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <!-- Publish as one small native executable that needs no .NET installed. -->
+    <PublishAot>true</PublishAot>
+    <StripSymbols>true</StripSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hashing.Core\Hashing.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hashing.Cli.Tests" />
+  </ItemGroup>
+
+</Project>

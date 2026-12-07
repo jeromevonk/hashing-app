@@ -51,7 +51,17 @@ public static class Hasher
         }
 
         long? total = stream.CanSeek ? stream.Length - stream.Position : null;
-        var hashers = algorithms.Distinct().Select(IncrementalHasher.Create).ToList();
+        // Slowest first: SHA-224 (BouncyCastle, no hardware acceleration), then the 64-bit SHA-2 variants.
+        var hashers = algorithms.Distinct()
+            .OrderByDescending(a => a switch
+            {
+                HashAlgorithmKind.Sha224 => 3,
+                HashAlgorithmKind.Sha384 or HashAlgorithmKind.Sha512 => 2,
+                HashAlgorithmKind.Md5 => 1,
+                _ => 0,
+            })
+            .Select(IncrementalHasher.Create)
+            .ToList();
         var buffer = ArrayPool<byte>.Shared.Rent(BufferSize);
         try
         {
@@ -62,9 +72,30 @@ public static class Hasher
             int read;
             while ((read = await stream.ReadAsync(buffer.AsMemory(0, BufferSize), cancellationToken).ConfigureAwait(false)) > 0)
             {
-                foreach (var hasher in hashers)
+                if (hashers.Count == 1)
                 {
-                    hasher.Append(buffer.AsSpan(0, read));
+                    hashers[0].Append(buffer.AsSpan(0, read));
+                }
+                else
+                {
+                    // Each algorithm runs on its own core, so hashing with several costs about as much as the slowest one.
+                    // The slowest hasher (first in the list) runs on this thread while the others run on the thread pool.
+                    // PreferFairness puts them on the global queue, where idle threads pick them up at once; otherwise
+                    // they would wait in this thread's local queue and run one after the other.
+                    var count = read;
+                    var others = new Task[hashers.Count - 1];
+                    for (var i = 1; i < hashers.Count; i++)
+                    {
+                        var hasher = hashers[i];
+                        others[i - 1] = Task.Factory.StartNew(
+                            () => hasher.Append(buffer.AsSpan(0, count)),
+                            cancellationToken,
+                            TaskCreationOptions.PreferFairness,
+                            TaskScheduler.Default);
+                    }
+
+                    hashers[0].Append(buffer.AsSpan(0, count));
+                    await Task.WhenAll(others).ConfigureAwait(false);
                 }
 
                 processed += read;

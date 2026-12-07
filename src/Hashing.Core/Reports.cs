@@ -20,6 +20,34 @@ public sealed record FileHashEntry(
 {
     public bool Succeeded => Hash is not null;
 
+    /// <summary>
+    /// The version resource of a Windows .exe or .dll ("1.2.3.4"), as version 1.5 showed it in the
+    /// multiple-files report. Null for other files and on other systems.
+    /// </summary>
+    public static string? ReadFileVersion(string path)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return null;
+        }
+
+        var extension = System.IO.Path.GetExtension(path);
+        if (!extension.Equals(".exe", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".dll", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        try
+        {
+            var version = System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileVersion;
+            return string.IsNullOrWhiteSpace(version) ? null : version;
+        }
+        catch (FileNotFoundException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>Reads size and last write time from disk. Leaves them empty if the file can't be read.</summary>
     public static FileHashEntry WithFileDetails(string path, string? hash, string? error, string? fileVersion = null)
     {
