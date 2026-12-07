@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hashing.Core/Hashing.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hashing.Core.Tests/Hashing.Core.Tests.csproj" />
+  </Folder>
+</Solution>

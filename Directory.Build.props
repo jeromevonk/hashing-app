@@ -1,0 +1,19 @@
+<Project>
+  <!-- Settings shared by every project in the solution. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <Version>2.0.0</Version>
+    <Authors>Jerome Vonk</Authors>
+    <Product>Hashing</Product>
+    <Copyright>Copyright (c) 2015-2026 Jerome Vonk</Copyright>
+    <RepositoryUrl>https://github.com/jeromevonk/hashing-app</RepositoryUrl>
+
+    <!-- Lets the Windows-only GUI project build (but not run) on Linux and in CI. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>
