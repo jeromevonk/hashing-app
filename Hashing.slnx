@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Hashing.Cli/Hashing.Cli.csproj" />
     <Project Path="src/Hashing.Core/Hashing.Core.csproj" />
+    <Project Path="src/Hashing.Gui/Hashing.Gui.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Hashing.Cli.Tests/Hashing.Cli.Tests.csproj" />
