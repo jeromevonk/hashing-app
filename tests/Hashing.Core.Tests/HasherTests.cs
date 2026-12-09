@@ -12,8 +12,6 @@ public class HasherTests
         { HashAlgorithmKind.Md5, "abc", "900150983cd24fb0d6963f7d28e17f72" },
         { HashAlgorithmKind.Sha1, "", "da39a3ee5e6b4b0d3255bfef95601890afd80709" },
         { HashAlgorithmKind.Sha1, "abc", "a9993e364706816aba3e25717850c26c9cd0d89d" },
-        { HashAlgorithmKind.Sha224, "", "d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f" },
-        { HashAlgorithmKind.Sha224, "abc", "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7" },
         { HashAlgorithmKind.Sha256, "", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
         { HashAlgorithmKind.Sha256, "abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" },
         { HashAlgorithmKind.Sha384, "", "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b" },
@@ -28,7 +26,6 @@ public class HasherTests
     {
         { HashAlgorithmKind.Md5, "7707d6ae4e027c70eea2a935c2296f21" },
         { HashAlgorithmKind.Sha1, "34aa973cd4c4daa4f61eeb2bdbad27316534016f" },
-        { HashAlgorithmKind.Sha224, "20794655980c91d8bbb4c1ea97618a4bf03f42581948b2ee4ee7ad67" },
         { HashAlgorithmKind.Sha256, "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0" },
         { HashAlgorithmKind.Sha384, "9d0e1809716474cb086e834e310a4a1ced149e9c00f248527972cec5704c2a5b07b8b3dc38ecc4ebae97ddd87f3d8985" },
         { HashAlgorithmKind.Sha512, "e718483d0ce769644e2e42c7bc15b4638e1f98b13b2044285632a803afa973ebde0ff244877ea60a4cb0432ce577c31beb009c5c2c49aa2e4eadb217ad8cc09b" },

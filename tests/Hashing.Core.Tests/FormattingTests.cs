@@ -9,7 +9,7 @@ public class HashAlgorithmsTests
     [InlineData("md5", HashAlgorithmKind.Md5)]
     [InlineData("SHA-1", HashAlgorithmKind.Sha1)]
     [InlineData("sha1", HashAlgorithmKind.Sha1)]
-    [InlineData("Sha_224", HashAlgorithmKind.Sha224)]
+    [InlineData("Sha_512", HashAlgorithmKind.Sha512)]
     [InlineData(" SHA256 ", HashAlgorithmKind.Sha256)]
     [InlineData("sha-384", HashAlgorithmKind.Sha384)]
     [InlineData("SHA512", HashAlgorithmKind.Sha512)]
@@ -23,6 +23,7 @@ public class HashAlgorithmsTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("sha3")]
+    [InlineData("sha224")] // removed in 2.0: .NET does not provide it
     [InlineData("crc32")]
     public void TryParse_rejects_unknown_names(string? text) => Assert.False(HashAlgorithms.TryParse(text, out _));
 

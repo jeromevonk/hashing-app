@@ -7,11 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Only used for SHA-224, which .NET does not provide. -->
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <InternalsVisibleTo Include="Hashing.Core.Tests" />
   </ItemGroup>
 

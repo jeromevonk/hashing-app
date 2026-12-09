@@ -28,8 +28,8 @@ Later, if wanted: a cross-platform GUI (Avalonia), winget/Scoop packages, code s
 2. **Comparison with 1.5**: 2.0 must give the same hashes as 1.5 for the files in phase 1. The expected values are
    already in [windows-testing.md](windows-testing.md) (computed on Linux with coreutils), so a difference also
    tells whether 1.5 itself had a bug.
-3. **Cross-check with coreutils**: the CLI was compared with `md5sum`, `sha1sum`, `sha224sum`, `sha256sum`,
-   `sha384sum` and `sha512sum` on empty, small, 50 MB random and Unicode-named files: all identical. It also
+3. **Cross-check with coreutils**: the CLI was compared with `md5sum`, `sha1sum`, `sha256sum`, `sha384sum` and
+   `sha512sum` on empty, small, 50 MB random and Unicode-named files: all identical. It also
    reproduces the MD5 and SHA-1 of the 1.5 `Hashing.exe` published on the website.
 4. **Manual checklist for the GUI** on Windows: [windows-testing.md](windows-testing.md).
 
@@ -48,22 +48,22 @@ source/ inc/ lib/ released/  version 1.5, untouched; to be removed from main aft
 ## Decisions taken (easy to revisit)
 
 - **C# / .NET 10** instead of updating C++/CLI: the only way to also run on Linux.
-- **SHA-224 kept**, through BouncyCastle (MIT). Costs: about 5 MB of the GUI download, and SHA-224 runs at
-  ~140 MB/s versus 0.7–1.5 GB/s for the others (no hardware acceleration). Alternatives: drop SHA-224, or
-  implement it in ~150 lines (removes the 5 MB, same speed).
+- **SHA-224 dropped.** .NET does not provide it; the BouncyCastle library did, but made up about 90% of the
+  GUI download (5.5 MB versus 0.57 MB without it) and ran SHA-224 at ~140 MB/s versus 0.7–1.5 GB/s for the
+  others. SHA-224 is rarely used for published checksums. No third-party dependencies remain.
 - **Default algorithm SHA-256** in the lists (1.5 defaulted to SHA-1, which is broken for security use).
 - **Message boxes** are the standard Windows ones instead of the custom green/red boxes of 1.5.
 - **Same report layouts as 1.5**, so old saved reports and new ones look alike.
+- **Copyright** "2015-2026 Jerome Vergueiro Vonk" (the "Diebold Inc. 2015" line in the 1.5 `AssemblyInfo.cpp`
+  was a leftover; the app was written by Jerome in his own time).
 - **Command name `hashing`**, GUI `Hashing.exe`. On Windows they would clash in one folder (names are
   case-insensitive), so they ship as separate zips.
 
 ## Open questions for Jerome
 
-1. GUI download: framework-dependent (5.5 MB, needs the .NET 10 Desktop Runtime) or self-contained (52 MB, nothing
-   to install)? CI builds both; the website can link one or both.
-2. Keep SHA-224 with BouncyCastle, write our own, or drop it?
-3. `source/AssemblyInfo.cpp` of 1.5 says "Copyright (c) Diebold Inc. 2015"; the LICENSE says MIT, 2022, Jerome
-   Vergueiro Vonk. The 2.0 code says "2015-2026 Jerome Vonk". Worth a look before the release.
-4. Right-click entry: Explorer starts one app window per selected file. "Send to" handles many files in one
+1. GUI download: framework-dependent (0.6 MB, needs the .NET 10 Desktop Runtime) or self-contained (~50 MB,
+   nothing to install)? CI builds both; the website can link one or both.
+2. A GUI for Linux (Avalonia) — postponed; the CLI covers Linux for now.
+3. Right-click entry: Explorer starts one app window per selected file. "Send to" handles many files in one
    window. A single-instance app (later windows hand their files to the first) would fix the right-click case;
    it is more work, so it is not done yet.

@@ -449,7 +449,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
           hashing --hex <hex bytes>             hash bytes written in hexadecimal
 
         Options:
-          -a, --algorithm <name>  md5, sha1, sha224, sha256, sha384 or sha512.
+          -a, --algorithm <name>  md5, sha1, sha256, sha384 or sha512.
                                   Repeat it or separate names with commas. Default: sha256.
               --all               use every algorithm
               --verify <hash>     compare with this hash; the algorithm is detected from its length.

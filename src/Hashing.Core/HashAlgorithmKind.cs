@@ -5,7 +5,6 @@ public enum HashAlgorithmKind
 {
     Md5,
     Sha1,
-    Sha224,
     Sha256,
     Sha384,
     Sha512,
@@ -19,7 +18,6 @@ public static class HashAlgorithms
     [
         HashAlgorithmKind.Md5,
         HashAlgorithmKind.Sha1,
-        HashAlgorithmKind.Sha224,
         HashAlgorithmKind.Sha256,
         HashAlgorithmKind.Sha384,
         HashAlgorithmKind.Sha512,
@@ -30,7 +28,6 @@ public static class HashAlgorithms
     {
         HashAlgorithmKind.Md5 => "MD5",
         HashAlgorithmKind.Sha1 => "SHA-1",
-        HashAlgorithmKind.Sha224 => "SHA-224",
         HashAlgorithmKind.Sha256 => "SHA-256",
         HashAlgorithmKind.Sha384 => "SHA-384",
         HashAlgorithmKind.Sha512 => "SHA-512",
@@ -48,7 +45,6 @@ public static class HashAlgorithms
     {
         HashAlgorithmKind.Md5 => 16,
         HashAlgorithmKind.Sha1 => 20,
-        HashAlgorithmKind.Sha224 => 28,
         HashAlgorithmKind.Sha256 => 32,
         HashAlgorithmKind.Sha384 => 48,
         HashAlgorithmKind.Sha512 => 64,

@@ -8,9 +8,9 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
 
     <Version>2.0.0</Version>
-    <Authors>Jerome Vonk</Authors>
+    <Authors>Jerome Vergueiro Vonk</Authors>
     <Product>Hashing</Product>
-    <Copyright>Copyright (c) 2015-2026 Jerome Vonk</Copyright>
+    <Copyright>Copyright (c) 2015-2026 Jerome Vergueiro Vonk</Copyright>
     <RepositoryUrl>https://github.com/jeromevonk/hashing-app</RepositoryUrl>
 
     <!-- Lets the Windows-only GUI project build (but not run) on Linux and in CI. -->

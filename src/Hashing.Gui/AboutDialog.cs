@@ -39,8 +39,7 @@ internal sealed class AboutDialog : Form
                 "Source code: https://github.com/jeromevonk/hashing-app\n\n" +
                 "This program is free software, released under the MIT License. " +
                 "It is provided \"as is\", without warranty of any kind, express or implied.\n\n" +
-                "MD5, SHA-1 and SHA-2 are calculated by the cryptography of your operating system through .NET. " +
-                "SHA-224 uses the BouncyCastle library (MIT License).",
+                "MD5, SHA-1 and SHA-2 are calculated by the cryptography of your operating system through .NET.",
         };
         text.LinkClicked += (_, e) =>
         {

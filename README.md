@@ -1,7 +1,7 @@
 # hashing-app
 
 #ashing is a free Windows application for calculating and verifying cryptographic hashes: MD5, SHA-1 and SHA-2
-(SHA-224, SHA-256, SHA-384, SHA-512). Version 2.0 also comes as a command-line tool, `hashing`, for Windows,
+(SHA-256, SHA-384, SHA-512). Version 2.0 also comes as a command-line tool, `hashing`, for Windows,
 Linux and macOS.
 
 * App [home page](https://hashingapp.github.io/)
@@ -43,7 +43,7 @@ Folders:
 * *docs*: roadmap, review of 1.5, Windows test checklist
 * *source*, *inc*, *lib*, *released*: version 1.5 (C++/CLI, OpenSSL 1.1.0g), kept until 2.0 is released
 
-MD5, SHA-1 and SHA-2 are computed by the operating system's cryptography through .NET (CNG on Windows, OpenSSL on
-Linux). SHA-224 uses [BouncyCastle](https://www.bouncycastle.org/csharp/), because .NET does not provide it.
+Hashes are computed by the operating system's cryptography through .NET (CNG on Windows, OpenSSL on Linux).
+Version 2.0 has no third-party dependencies. It drops SHA-224, which 1.5 offered but .NET does not provide.
 
 Developed by [Jerome Vonk](https://jeromevonk.github.io/).

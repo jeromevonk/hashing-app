@@ -69,11 +69,11 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
-    public async Task All_gives_six_hashes()
+    public async Task All_gives_five_hashes()
     {
         var run = await RunAsync("--all", "abc.txt");
 
-        Assert.Equal(6, run.Lines.Length);
+        Assert.Equal(5, run.Lines.Length);
     }
 
     [Fact]

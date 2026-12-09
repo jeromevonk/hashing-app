@@ -51,11 +51,10 @@ public static class Hasher
         }
 
         long? total = stream.CanSeek ? stream.Length - stream.Position : null;
-        // Slowest first: SHA-224 (BouncyCastle, no hardware acceleration), then the 64-bit SHA-2 variants.
+        // Slowest first: SHA-384 and SHA-512 lack hardware acceleration on most processors.
         var hashers = algorithms.Distinct()
             .OrderByDescending(a => a switch
             {
-                HashAlgorithmKind.Sha224 => 3,
                 HashAlgorithmKind.Sha384 or HashAlgorithmKind.Sha512 => 2,
                 HashAlgorithmKind.Md5 => 1,
                 _ => 0,

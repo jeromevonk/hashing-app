@@ -1,11 +1,10 @@
 using System.Security.Cryptography;
-using Org.BouncyCastle.Crypto.Digests;
 
 namespace Hashing.Core;
 
 /// <summary>
-/// Computes one hash over data that arrives in pieces. MD5 and the SHA-1/SHA-2 family use the operating system's
-/// cryptography through .NET (CNG on Windows, OpenSSL on Linux); SHA-224 uses BouncyCastle because .NET lacks it.
+/// Computes one hash over data that arrives in pieces, with the operating system's cryptography through .NET
+/// (CNG on Windows, OpenSSL on Linux and macOS).
 /// </summary>
 public abstract class IncrementalHasher : IDisposable
 {
@@ -17,7 +16,6 @@ public abstract class IncrementalHasher : IDisposable
     {
         HashAlgorithmKind.Md5 => new DotNetHasher(algorithm, HashAlgorithmName.MD5),
         HashAlgorithmKind.Sha1 => new DotNetHasher(algorithm, HashAlgorithmName.SHA1),
-        HashAlgorithmKind.Sha224 => new Sha224Hasher(),
         HashAlgorithmKind.Sha256 => new DotNetHasher(algorithm, HashAlgorithmName.SHA256),
         HashAlgorithmKind.Sha384 => new DotNetHasher(algorithm, HashAlgorithmName.SHA384),
         HashAlgorithmKind.Sha512 => new DotNetHasher(algorithm, HashAlgorithmName.SHA512),
@@ -55,20 +53,6 @@ public abstract class IncrementalHasher : IDisposable
             }
 
             base.Dispose(disposing);
-        }
-    }
-
-    private sealed class Sha224Hasher() : IncrementalHasher(HashAlgorithmKind.Sha224)
-    {
-        private readonly Sha224Digest _digest = new();
-
-        public override void Append(ReadOnlySpan<byte> data) => _digest.BlockUpdate(data);
-
-        public override byte[] GetHashAndReset()
-        {
-            var result = new byte[_digest.GetDigestSize()];
-            _digest.DoFinal(result, 0); // DoFinal also resets the digest.
-            return result;
         }
     }
 }
