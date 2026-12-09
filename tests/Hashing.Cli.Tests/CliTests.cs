@@ -29,7 +29,8 @@ public sealed class CliTests : IDisposable
 
     private sealed record Run(int ExitCode, string Output, string Error)
     {
-        public string[] Lines => Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => l.TrimEnd('\r')).ToArray();
+        // Remove '\r' before dropping blank lines: on Windows a blank line arrives as "\r".
+        public string[] Lines => Output.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Length > 0).ToArray();
     }
 
     private static async Task<Run> RunWithInputAsync(string? standardInput, params string[] args)
