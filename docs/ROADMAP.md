@@ -9,12 +9,12 @@ Windows GUI. Version 1.5 stays downloadable until 2.0 is released.
 
 | # | Phase | Where | Status |
 |---|-------|-------|--------|
-| 0 | Housekeeping: fix README typos, tag `v1.5`, GitHub Release with the 1.5 binaries | Linux | **To do** (needs a push, see below) |
+| 0 | Housekeeping: fix README typos, tag `v1.5`, GitHub Release with the 1.5 binaries | Linux | Done: [release v1.5](https://github.com/jeromevonk/hashing-app/releases/tag/v1.5) |
 | 1 | Safety net: hash a fixed set of files with 1.5 and record the results | Windows | **To do** — see [windows-testing.md](windows-testing.md) |
 | 2 | `Hashing.Core` library + tests (NIST / RFC 1321 vectors) | Linux | Done |
 | 3 | `hashing` command-line tool (Windows, Linux, macOS) + tests | Linux | Done |
-| 4 | CI on GitHub Actions: tests on 3 systems, packages for every platform | Linux | Written, runs after the first push |
-| 5 | New WinForms GUI with the 1.5 features, resizable window | Linux writes, Windows tests | Written and compiles; **needs testing on Windows** |
+| 4 | CI on GitHub Actions: tests on 3 systems, packages for every platform | Linux | Done |
+| 5 | New WinForms GUI with the 1.5 features, resizable window | Linux writes, Windows tests | Tested on Windows; Manual-tab byte counter moved after the test |
 | 6 | Explorer integration: right-click entry and "Send to" shortcut | Windows | Written (Options menu); **needs testing on Windows** |
 | 7 | Release 2.0: tag, draft release with checksums, update the website, reply on the site | Linux | To do |
 
@@ -59,11 +59,26 @@ source/ inc/ lib/ released/  version 1.5, untouched; to be removed from main aft
 - **Command name `hashing`**, GUI `Hashing.exe`. On Windows they would clash in one folder (names are
   case-insensitive), so they ship as separate zips.
 
+## Releasing
+
+Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`: it builds every package, zips them and creates a
+**draft** release, which is published by hand after a look. The text comes from
+`docs/release-notes/vX.Y.Z.md` when that file exists. Asset names carry no version, so these links always
+point at the newest published release:
+
+| Asset | Contents |
+|-------|----------|
+| `Hashing-windows-x64.zip` | GUI, self-contained (~50 MB, nothing to install) — the default download |
+| `Hashing-windows-x64-requires-dotnet10.zip` | GUI, framework-dependent (0.6 MB, needs the .NET 10 Desktop Runtime) |
+| `hashing-cli-windows-x64.zip`, `hashing-cli-linux-x64.zip`, `hashing-cli-linux-arm64.zip` | CLI, native |
+| `hashing-cli-macos-arm64.zip` | CLI for Apple silicon; optional, a failed macOS build does not block the release |
+| `SHA256SUMS.txt`, `SHA256SUMS-executables.txt` | SHA-256 of the zips and of the executables inside |
+
+Link format: `https://github.com/jeromevonk/hashing-app/releases/latest/download/Hashing-windows-x64.zip`
+
 ## Open questions for Jerome
 
-1. GUI download: framework-dependent (0.6 MB, needs the .NET 10 Desktop Runtime) or self-contained (~50 MB,
-   nothing to install)? CI builds both; the website can link one or both.
-2. A GUI for Linux (Avalonia) — postponed; the CLI covers Linux for now.
-3. Right-click entry: Explorer starts one app window per selected file. "Send to" handles many files in one
+1. A GUI for Linux (Avalonia) — postponed; the CLI covers Linux for now.
+2. Right-click entry: Explorer starts one app window per selected file. "Send to" handles many files in one
    window. A single-instance app (later windows hand their files to the first) would fix the right-click case;
    it is more work, so it is not done yet.
