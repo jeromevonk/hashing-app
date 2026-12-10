@@ -18,7 +18,7 @@ $f = [IO.File]::Create("$PWD\zeros-5GiB.bin"); $f.SetLength(5GB); $f.Close()
 
 ### 2. Hash them with 1.5
 
-Use `released\1.5\Hashing.exe` from the `main` branch.
+Use `Hashing.exe` from `Hashing_1_5.zip` in the [1.5 release](https://github.com/jeromevonk/hashing-app/releases/tag/v1.5).
 
 1. **Multiple files** tab: select the four files, choose **MD5**, Calculate, **Save as text file** as
    `v1.5-md5.txt`. Repeat with **SHA-256** (`v1.5-sha256.txt`).

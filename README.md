@@ -7,8 +7,9 @@ Linux and macOS.
 * App [home page](https://hashingapp.github.io/)
 * [Downloads](https://github.com/jeromevonk/hashing-app/releases/latest)
 
-Version 2.0 is a rewrite in C# on .NET 10. Version 1.5 (C++/CLI) is still in `source/` and its binaries in
-`released/`. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Version 2.0 is a rewrite in C# on .NET 10. The source of version 1.5 (C++/CLI) is in the
+[`v1.5` tag](https://github.com/jeromevonk/hashing-app/tree/v1.5), and its binaries in the
+[1.5 release](https://github.com/jeromevonk/hashing-app/releases/tag/v1.5). See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Command line
 
@@ -42,7 +43,6 @@ Folders:
 * *src/Hashing.Gui*: the Windows app
 * *tests*: automated tests
 * *docs*: roadmap, review of 1.5, Windows test checklist
-* *source*, *inc*, *lib*, *released*: version 1.5 (C++/CLI, OpenSSL 1.1.0g), kept until 2.0 is released
 
 Hashes are computed by the operating system's cryptography through .NET (CNG on Windows, OpenSSL on Linux).
 Version 2.0 has no third-party dependencies. It drops SHA-224, which 1.5 offered but .NET does not provide.

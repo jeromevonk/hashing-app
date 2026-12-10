@@ -3,7 +3,7 @@
 Version 1.5 (C++/CLI, .NET Framework 4.5.2, OpenSSL 1.1.0g) works well but is Windows-only, depends on an
 OpenSSL release that has been out of support since 2019, and keeps almost all its code in one 2,700-line file.
 Version 2.0 is a rewrite in C# on .NET 10 (LTS) with a shared core, a cross-platform command-line tool and a new
-Windows GUI. Version 1.5 stays downloadable until 2.0 is released.
+Windows GUI. Version 1.5 remains available in the `v1.5` tag and its GitHub release.
 
 ## Phases
 
@@ -42,7 +42,6 @@ src/Hashing.Cli/             the `hashing-cli` command
 src/Hashing.Gui/             the Windows app (Hashing.exe)
 tests/                       xUnit tests for Core and CLI
 .github/workflows/           CI, packaging and draft releases
-source/ inc/ lib/ released/  version 1.5, untouched; to be removed from main after 2.0 ships
 ```
 
 ## Decisions taken (easy to revisit)
