@@ -44,12 +44,12 @@ jobs:
           mkdir dist
           for dir in artifacts/*/; do
             name="$(basename "$dir")"
-            chmod +x "$dir"/hashing 2>/dev/null || true
+            chmod +x "$dir"/hashing-cli 2>/dev/null || true
             (cd "$dir" && zip -qr "../../dist/${name}.zip" .)
           done
           (cd dist && sha256sum *.zip) > dist/SHA256SUMS.txt
           # The executables themselves, as the website lists them.
-          (cd artifacts && sha256sum */Hashing.exe */hashing.exe */hashing 2>/dev/null) > dist/SHA256SUMS-executables.txt
+          (cd artifacts && sha256sum */Hashing.exe */hashing-cli.exe */hashing-cli 2>/dev/null) > dist/SHA256SUMS-executables.txt
           cat dist/SHA256SUMS.txt dist/SHA256SUMS-executables.txt
 
       - name: Create draft release

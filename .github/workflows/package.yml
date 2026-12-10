@@ -48,7 +48,7 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          exe=out/hashing; [ -f out/hashing.exe ] && exe=out/hashing.exe
+          exe=out/hashing-cli; [ -f out/hashing-cli.exe ] && exe=out/hashing-cli.exe
           "$exe" --version
           printf abc > abc.txt
           "$exe" abc.txt --verify ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad

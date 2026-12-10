@@ -1,26 +1,27 @@
 # hashing-app
 
 #ashing is a free Windows application for calculating and verifying cryptographic hashes: MD5, SHA-1 and SHA-2
-(SHA-256, SHA-384, SHA-512). Version 2.0 also comes as a command-line tool, `hashing`, for Windows,
+(SHA-256, SHA-384, SHA-512). Version 2.0 also comes as a command-line tool, `hashing-cli`, for Windows,
 Linux and macOS.
 
 * App [home page](https://hashingapp.github.io/)
+* [Downloads](https://github.com/jeromevonk/hashing-app/releases/latest)
 
-> **Branch `v2`** holds version 2.0, a rewrite in C# on .NET 10, in progress. Version 1.5 (C++/CLI) is still in
-> `source/` and its binaries in `released/`. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Version 2.0 is a rewrite in C# on .NET 10. Version 1.5 (C++/CLI) is still in `source/` and its binaries in
+`released/`. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Command line
 
 ```
-hashing ubuntu.iso                       # SHA-256, in the format of sha256sum
-hashing -a md5,sha1 *.zip                # several algorithms
-hashing setup.exe --verify <hash>        # compare with a published hash (any case, spaces ignored)
-hashing *.iso > SHA256SUMS               # write a checksum file...
-hashing -c SHA256SUMS                    # ...and check it later (sha256sum -c can read it too)
-hashing --text "hello" -a md5            # hash text; --hex for bytes in hexadecimal
+hashing-cli ubuntu.iso                   # SHA-256, in the format of sha256sum
+hashing-cli -a md5,sha1 *.zip            # several algorithms
+hashing-cli setup.exe --verify <hash>    # compare with a published hash (any case, spaces ignored)
+hashing-cli *.iso > SHA256SUMS           # write a checksum file...
+hashing-cli -c SHA256SUMS                # ...and check it later (sha256sum -c can read it too)
+hashing-cli --text "hello" -a md5        # hash text; --hex for bytes in hexadecimal
 ```
 
-`hashing --help` lists every option. Exit codes: 0 success, 1 mismatch, 2 invalid arguments, 3 unreadable file.
+`hashing-cli --help` lists every option. Exit codes: 0 success, 1 mismatch, 2 invalid arguments, 3 unreadable file.
 
 ## Source code and building
 
@@ -37,7 +38,7 @@ dotnet publish src/Hashing.Cli -c Release -r linux-x64   # native executable, no
 Folders:
 
 * *src/Hashing.Core*: hashing, verification and reports, shared by the CLI and the GUI
-* *src/Hashing.Cli*: the `hashing` command
+* *src/Hashing.Cli*: the `hashing-cli` command
 * *src/Hashing.Gui*: the Windows app
 * *tests*: automated tests
 * *docs*: roadmap, review of 1.5, Windows test checklist

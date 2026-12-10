@@ -190,7 +190,7 @@ internal sealed class CliOptions
                     break;
 
                 default:
-                    error = $"Unknown option '{arg}'. Run 'hashing --help' for the list of options.";
+                    error = $"Unknown option '{arg}'. Run 'hashing-cli --help' for the list of options.";
                     return null;
             }
 

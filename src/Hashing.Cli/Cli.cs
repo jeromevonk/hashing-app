@@ -37,7 +37,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
         var options = CliOptions.Parse(args, out var parseError);
         if (options is null)
         {
-            await error.WriteLineAsync($"hashing: {parseError}").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: {parseError}").ConfigureAwait(false);
             return ExitCodes.Usage;
         }
 
@@ -49,7 +49,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
 
         if (options.ShowVersion)
         {
-            await output.WriteLineAsync($"hashing {Version}").ConfigureAwait(false);
+            await output.WriteLineAsync($"hashing-cli {Version}").ConfigureAwait(false);
             return ExitCodes.Success;
         }
 
@@ -70,7 +70,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             ClearProgress();
-            await error.WriteLineAsync("hashing: cancelled").ConfigureAwait(false);
+            await error.WriteLineAsync("hashing-cli: cancelled").ConfigureAwait(false);
             return ExitCodes.Cancelled;
         }
     }
@@ -97,7 +97,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
             }
             else if (!Hex.TryParse(options.HexInput, out data))
             {
-                await error.WriteLineAsync("hashing: --hex accepts only hexadecimal digits (0-9, a-f), two per byte; spaces are ignored.").ConfigureAwait(false);
+                await error.WriteLineAsync("hashing-cli: --hex accepts only hexadecimal digits (0-9, a-f), two per byte; spaces are ignored.").ConfigureAwait(false);
                 return ExitCodes.Usage;
             }
 
@@ -112,7 +112,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
             var result = await HashOneAsync(file, algorithms, cancellationToken).ConfigureAwait(false);
             if (result.Error is not null)
             {
-                await error.WriteLineAsync($"hashing: {file}: {result.Error}").ConfigureAwait(false);
+                await error.WriteLineAsync($"hashing-cli: {file}: {result.Error}").ConfigureAwait(false);
             }
 
             results.Add(result);
@@ -275,7 +275,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
             }
             else if (!Hex.TryParse(options.HexInput, out data))
             {
-                await error.WriteLineAsync("hashing: --hex accepts only hexadecimal digits (0-9, a-f), two per byte; spaces are ignored.").ConfigureAwait(false);
+                await error.WriteLineAsync("hashing-cli: --hex accepts only hexadecimal digits (0-9, a-f), two per byte; spaces are ignored.").ConfigureAwait(false);
                 return ExitCodes.Usage;
             }
 
@@ -288,7 +288,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
             var result = await HashOneAsync(name, [algorithm], cancellationToken).ConfigureAwait(false);
             if (result.Error is not null)
             {
-                await error.WriteLineAsync($"hashing: {name}: {result.Error}").ConfigureAwait(false);
+                await error.WriteLineAsync($"hashing-cli: {name}: {result.Error}").ConfigureAwait(false);
                 return ExitCodes.ReadError;
             }
 
@@ -335,7 +335,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            await error.WriteLineAsync($"hashing: {options.CheckFile}: {Describe(ex)}").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: {options.CheckFile}: {Describe(ex)}").ConfigureAwait(false);
             return ExitCodes.ReadError;
         }
 
@@ -359,7 +359,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
             if (result.Error is not null)
             {
                 unreadable++;
-                await error.WriteLineAsync($"hashing: {line.FileName}: {result.Error}").ConfigureAwait(false);
+                await error.WriteLineAsync($"hashing-cli: {line.FileName}: {result.Error}").ConfigureAwait(false);
                 await output.WriteLineAsync($"{line.FileName}: FAILED open or read").ConfigureAwait(false);
             }
             else if (HashVerifier.Matches(line.Hash, result.Hashes![line.Algorithm]))
@@ -379,23 +379,23 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
 
         if (ok + mismatched + unreadable == 0)
         {
-            await error.WriteLineAsync($"hashing: {options.CheckFile}: no properly formatted checksum lines found").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: {options.CheckFile}: no properly formatted checksum lines found").ConfigureAwait(false);
             return ExitCodes.Mismatch;
         }
 
         if (malformed > 0)
         {
-            await error.WriteLineAsync($"hashing: WARNING: {Plural(malformed, "line is", "lines are")} improperly formatted").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: WARNING: {Plural(malformed, "line is", "lines are")} improperly formatted").ConfigureAwait(false);
         }
 
         if (unreadable > 0)
         {
-            await error.WriteLineAsync($"hashing: WARNING: {Plural(unreadable, "listed file", "listed files")} could not be read").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: WARNING: {Plural(unreadable, "listed file", "listed files")} could not be read").ConfigureAwait(false);
         }
 
         if (mismatched > 0)
         {
-            await error.WriteLineAsync($"hashing: WARNING: {Plural(mismatched, "computed checksum", "computed checksums")} did NOT match").ConfigureAwait(false);
+            await error.WriteLineAsync($"hashing-cli: WARNING: {Plural(mismatched, "computed checksum", "computed checksums")} did NOT match").ConfigureAwait(false);
         }
 
         return mismatched + unreadable == 0 ? ExitCodes.Success : ExitCodes.Mismatch;
@@ -439,14 +439,14 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
     }
 
     private const string HelpText = """
-        hashing - compute and verify MD5, SHA-1 and SHA-2 hashes
+        hashing-cli - compute and verify MD5, SHA-1 and SHA-2 hashes
 
         Usage:
-          hashing [options] <file>...           hash files ('-' reads standard input)
-          hashing <file> --verify <hash>        check a file against a published hash
-          hashing -c <checksum file>            check the files listed in a checksum file
-          hashing --text <text>                 hash text (UTF-8)
-          hashing --hex <hex bytes>             hash bytes written in hexadecimal
+          hashing-cli [options] <file>...       hash files ('-' reads standard input)
+          hashing-cli <file> --verify <hash>    check a file against a published hash
+          hashing-cli -c <checksum file>        check the files listed in a checksum file
+          hashing-cli --text <text>             hash text (UTF-8)
+          hashing-cli --hex <hex bytes>         hash bytes written in hexadecimal
 
         Options:
           -a, --algorithm <name>  md5, sha1, sha256, sha384 or sha512.
@@ -466,7 +466,7 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
 
         Output:
           With one algorithm, lines are 'hash  file', the format of sha256sum, so the output can be
-          checked later with 'hashing -c' or 'sha256sum -c'. With several algorithms, or with --tag,
+          checked later with 'hashing-cli -c' or 'sha256sum -c'. With several algorithms, or with --tag,
           lines are 'SHA256 (file) = hash'.
 
         Exit codes:
@@ -476,10 +476,10 @@ internal sealed class Cli(TextWriter output, TextWriter error, Func<Stream> open
           3  a file could not be read
 
         Examples:
-          hashing ubuntu.iso
-          hashing -a md5,sha1 *.zip
-          hashing setup.exe --verify 15A40A551C7B973C6EDFB82907C1113C897F4D383C6395E9393E65A546F3CD48
-          hashing *.iso > SHA256SUMS && hashing -c SHA256SUMS
+          hashing-cli ubuntu.iso
+          hashing-cli -a md5,sha1 *.zip
+          hashing-cli setup.exe --verify 15A40A551C7B973C6EDFB82907C1113C897F4D383C6395E9393E65A546F3CD48
+          hashing-cli *.iso > SHA256SUMS && hashing-cli -c SHA256SUMS
 
         """;
 }

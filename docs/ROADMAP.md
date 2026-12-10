@@ -12,7 +12,7 @@ Windows GUI. Version 1.5 stays downloadable until 2.0 is released.
 | 0 | Housekeeping: fix README typos, tag `v1.5`, GitHub Release with the 1.5 binaries | Linux | Done: [release v1.5](https://github.com/jeromevonk/hashing-app/releases/tag/v1.5) |
 | 1 | Safety net: hash a fixed set of files with 1.5 and record the results | Windows | **To do** — see [windows-testing.md](windows-testing.md) |
 | 2 | `Hashing.Core` library + tests (NIST / RFC 1321 vectors) | Linux | Done |
-| 3 | `hashing` command-line tool (Windows, Linux, macOS) + tests | Linux | Done |
+| 3 | `hashing-cli` command-line tool (Windows, Linux, macOS) + tests | Linux | Done |
 | 4 | CI on GitHub Actions: tests on 3 systems, packages for every platform | Linux | Done |
 | 5 | New WinForms GUI with the 1.5 features, resizable window | Linux writes, Windows tests | Tested on Windows; Manual-tab byte counter moved after the test |
 | 6 | Explorer integration: right-click entry and "Send to" shortcut | Windows | Written (Options menu); **needs testing on Windows** |
@@ -38,7 +38,7 @@ Later, if wanted: a cross-platform GUI (Avalonia), winget/Scoop packages, code s
 ```
 Hashing.slnx                 solution (Visual Studio 2022 17.13+ / 2026, or dotnet CLI)
 src/Hashing.Core/            hashing, verification, reports, checksum lines (no UI)
-src/Hashing.Cli/             the `hashing` command
+src/Hashing.Cli/             the `hashing-cli` command
 src/Hashing.Gui/             the Windows app (Hashing.exe)
 tests/                       xUnit tests for Core and CLI
 .github/workflows/           CI, packaging and draft releases
@@ -56,8 +56,8 @@ source/ inc/ lib/ released/  version 1.5, untouched; to be removed from main aft
 - **Same report layouts as 1.5**, so old saved reports and new ones look alike.
 - **Copyright** "2015-2026 Jerome Vergueiro Vonk" (the "Diebold Inc. 2015" line in the 1.5 `AssemblyInfo.cpp`
   was a leftover; the app was written by Jerome in his own time).
-- **Command name `hashing`**, GUI `Hashing.exe`. On Windows they would clash in one folder (names are
-  case-insensitive), so they ship as separate zips.
+- **Command name `hashing-cli`**, GUI `Hashing.exe`. The command was first `hashing`, which differed from the
+  GUI only in case (and clashed with it in one Windows folder); renamed before 2.0 was published.
 
 ## Releasing
 

@@ -279,7 +279,7 @@ public sealed class CliTests : IDisposable
         var run = await RunAsync(args);
 
         Assert.Equal(2, run.ExitCode);
-        Assert.StartsWith("hashing: ", run.Error, StringComparison.Ordinal);
+        Assert.StartsWith("hashing-cli: ", run.Error, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -309,7 +309,7 @@ public sealed class CliTests : IDisposable
         Assert.Equal(0, help.ExitCode);
         Assert.Contains("Usage:", help.Output, StringComparison.Ordinal);
         Assert.Equal(0, version.ExitCode);
-        Assert.StartsWith("hashing 2.", version.Output, StringComparison.Ordinal);
+        Assert.StartsWith("hashing-cli 2.", version.Output, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -61,18 +61,18 @@ dotnet run --project src\Hashing.Gui
 ```
 
 Alternative without building: after the branch is pushed, the CI run of each commit has the packaged apps as
-artifacts (`hashing-gui-win-x64-...`, `hashing-cli-win-x64`).
+artifacts (`Hashing-windows-x64`, `Hashing-windows-x64-requires-dotnet10`, `hashing-cli-windows-x64`).
 
 If the Windows Forms designer cannot open `MainForm.cs`, say so: the layout code was written by hand in designer
 style, without the designer, and may need a small adjustment.
 
 ### Checklist
 
-Command line (`dotnet run --project src\Hashing.Cli -- <arguments>`, or the `hashing.exe` from CI):
+Command line (`dotnet run --project src\Hashing.Cli -- <arguments>`, or the `hashing-cli.exe` from CI):
 
-- [ ] `hashing --all (Get-ChildItem C:\hashing-test -File).FullName` — hashes match the tables above
+- [ ] `hashing-cli --all (Get-ChildItem C:\hashing-test -File).FullName` — hashes match the tables above
       (PowerShell does not expand `*` for programs, hence `Get-ChildItem`)
-- [ ] `hashing C:\hashing-test\abc.txt --verify BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD` prints OK
+- [ ] `hashing-cli C:\hashing-test\abc.txt --verify BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD` prints OK
 - [ ] Progress is shown for `zeros-5GiB.bin` and Ctrl+C stops it
 
 GUI — Single file:
