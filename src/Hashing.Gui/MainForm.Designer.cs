@@ -588,22 +588,25 @@ partial class MainForm
         manualLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 34F));
         manualLayout.Controls.Add(manualInstructionLabel, 0, 0);
         manualLayout.Controls.Add(manualInputBox, 0, 1);
-        manualLayout.Controls.Add(manualOptionsPanel, 0, 2);
-        manualLayout.Controls.Add(manualCalculateButton, 0, 3);
-        manualLayout.Controls.Add(manualResultLabel, 0, 4);
-        manualLayout.Controls.Add(manualResultBox, 1, 4);
-        manualLayout.Controls.Add(manualCopyButton, 2, 4);
+        manualLayout.Controls.Add(manualBytesLabel, 0, 2);
+        manualLayout.Controls.Add(manualOptionsPanel, 0, 3);
+        manualLayout.Controls.Add(manualCalculateButton, 0, 4);
+        manualLayout.Controls.Add(manualResultLabel, 0, 5);
+        manualLayout.Controls.Add(manualResultBox, 1, 5);
+        manualLayout.Controls.Add(manualCopyButton, 2, 5);
         manualLayout.Dock = DockStyle.Fill;
         manualLayout.Name = "manualLayout";
         manualLayout.Padding = new Padding(6);
-        manualLayout.RowCount = 5;
+        manualLayout.RowCount = 6;
         manualLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         manualLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         manualLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         manualLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         manualLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        manualLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         manualLayout.SetColumnSpan(manualInstructionLabel, 3);
         manualLayout.SetColumnSpan(manualInputBox, 3);
+        manualLayout.SetColumnSpan(manualBytesLabel, 3);
         manualLayout.SetColumnSpan(manualOptionsPanel, 3);
         manualLayout.SetColumnSpan(manualCalculateButton, 3);
         manualLayout.TabIndex = 0;
@@ -639,7 +642,6 @@ partial class MainForm
         manualOptionsPanel.Controls.Add(manualInputKindBox);
         manualOptionsPanel.Controls.Add(manualChooseLabel);
         manualOptionsPanel.Controls.Add(manualAlgorithmBox);
-        manualOptionsPanel.Controls.Add(manualBytesLabel);
         manualOptionsPanel.Margin = new Padding(3, 6, 3, 3);
         manualOptionsPanel.Name = "manualOptionsPanel";
         manualOptionsPanel.WrapContents = false;
@@ -687,18 +689,19 @@ partial class MainForm
         //
         manualAlgorithmBox.Anchor = AnchorStyles.Left;
         manualAlgorithmBox.DropDownStyle = ComboBoxStyle.DropDownList;
-        manualAlgorithmBox.Margin = new Padding(3, 3, 18, 3);
+        manualAlgorithmBox.Margin = new Padding(3);
         manualAlgorithmBox.Name = "manualAlgorithmBox";
         manualAlgorithmBox.Size = new Size(90, 23);
         manualAlgorithmBox.TabIndex = 3;
         manualAlgorithmBox.SelectedIndexChanged += ManualSettings_Changed;
         //
-        // manualBytesLabel
+        // manualBytesLabel: byte counter under the input box, right-aligned
         //
-        manualBytesLabel.Anchor = AnchorStyles.Left;
+        manualBytesLabel.Anchor = AnchorStyles.Right;
         manualBytesLabel.AutoSize = true;
         manualBytesLabel.Font = new Font("Consolas", 9F, FontStyle.Bold);
         manualBytesLabel.ForeColor = Color.FromArgb(0, 160, 0);
+        manualBytesLabel.Margin = new Padding(3, 2, 3, 0);
         manualBytesLabel.Name = "manualBytesLabel";
         manualBytesLabel.Text = "0 bytes";
         //

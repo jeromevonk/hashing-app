@@ -630,15 +630,16 @@ public partial class MainForm : Form
         if (ManualInputIsHex)
         {
             var digits = Hex.RemoveWhitespace(manualInputBox.Text);
-            manualBytesLabel.Text = digits.Length % 2 == 0
-                ? $"{digits.Length / 2} bytes"
-                : $"{digits.Length / 2} bytes + 1 digit";
+            var complete = digits.Length % 2 == 0;
+            manualBytesLabel.Text = complete ? Bytes(digits.Length / 2) : Bytes(digits.Length / 2) + " + 1 digit";
+            manualBytesLabel.ForeColor = complete ? CounterGreen : Color.Firebrick;
             data = Hex.TryParse(digits, out var bytes) ? bytes : null;
         }
         else
         {
             data = Encoding.UTF8.GetBytes(manualInputBox.Text);
-            manualBytesLabel.Text = $"{data.Length} bytes";
+            manualBytesLabel.Text = Bytes(data.Length);
+            manualBytesLabel.ForeColor = CounterGreen;
         }
 
         if (automatic && !manualAutoCheck.Checked)
@@ -668,6 +669,10 @@ public partial class MainForm : Form
         manualResultBox.Text = Hex.Format(Hasher.Hash(algorithm, data));
         SetStatus("Done");
     }
+
+    private static readonly Color CounterGreen = Color.FromArgb(0, 160, 0);
+
+    private static string Bytes(int count) => count == 1 ? "1 byte" : $"{count} bytes";
 
     private void ManualCopyButton_Click(object? sender, EventArgs e)
     {
