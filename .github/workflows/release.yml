@@ -1,0 +1,65 @@
+name: Release
+
+# Push a tag such as v2.0.0 to build every package and create a DRAFT release with the zips and
+# their checksums. Nothing is public until the draft is published by hand on GitHub.
+# The release text comes from docs/release-notes/<tag>.md when that file exists.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: ./.github/workflows/package.yml
+
+  release:
+    needs: package
+    # Run even if an optional package (macOS) failed or was cancelled; the required ones are checked below.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          path: artifacts
+
+      - name: Check the required packages
+        run: |
+          missing=0
+          for name in Hashing-windows-x64 Hashing-windows-x64-requires-dotnet10 \
+                      hashing-cli-windows-x64 hashing-cli-linux-x64 hashing-cli-linux-arm64; do
+            if [ ! -d "artifacts/$name" ]; then echo "::error::Missing package $name"; missing=1; fi
+          done
+          [ -d artifacts/hashing-cli-macos-arm64 ] || echo "::warning::The macOS package was not built; the release will not include it."
+          exit $missing
+
+      - name: Zip packages and compute checksums
+        run: |
+          mkdir dist
+          for dir in artifacts/*/; do
+            name="$(basename "$dir")"
+            chmod +x "$dir"/hashing 2>/dev/null || true
+            (cd "$dir" && zip -qr "../../dist/${name}.zip" .)
+          done
+          (cd dist && sha256sum *.zip) > dist/SHA256SUMS.txt
+          # The executables themselves, as the website lists them.
+          (cd artifacts && sha256sum */Hashing.exe */hashing.exe */hashing 2>/dev/null) > dist/SHA256SUMS-executables.txt
+          cat dist/SHA256SUMS.txt dist/SHA256SUMS-executables.txt
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then notes_args=(--notes-file "$notes"); else notes_args=(--notes "See SHA256SUMS.txt to verify the downloads."); fi
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft \
+            --title "Hashing ${GITHUB_REF_NAME#v}" \
+            "${notes_args[@]}"

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Hashing.Gui</RootNamespace>
+    <AssemblyName>Hashing</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationDefaultFont>Segoe UI, 9pt</ApplicationDefaultFont>
+
+    <!-- Publish as a single Hashing.exe. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hashing.Core\Hashing.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="Hashing.Gui.app.ico" />
+    <EmbeddedResource Include="Assets\copy.bmp" LogicalName="Hashing.Gui.copy.bmp" />
+    <EmbeddedResource Include="Assets\paste.bmp" LogicalName="Hashing.Gui.paste.bmp" />
+    <EmbeddedResource Include="Assets\cancel.png" LogicalName="Hashing.Gui.cancel.png" />
+  </ItemGroup>
+
+</Project>
